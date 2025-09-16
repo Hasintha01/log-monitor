@@ -1,1 +1,1 @@
-# log-monitor
+# Log Monitor - Python + DevOps
