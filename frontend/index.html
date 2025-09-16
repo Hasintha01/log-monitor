@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Log Monitor Dashboard</title>
+  <style>
+    /* ISO / minimalist-inspired theme */
+    body {
+      background-color: #f5f5f5;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #1b1b1b;
+      color: #f5f5f5;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    main {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .alert-card {
+      background-color: #ffffff;
+      border: 1px solid #d1d1d1;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      padding: 1rem;
+      margin: 0.5rem;
+      width: 90%;
+      max-width: 600px;
+      font-size: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .alert-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .timestamp {
+      font-size: 0.85rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <header>Log Monitor Dashboard</header>
+  <main id="alerts-container">
+    <p>Loading alerts...</p>
+  </main>
+
+  <script>
+    const container = document.getElementById('alerts-container');
+
+<!--    async function fetchAlerts() {
+      try {
+        const response = await fetch('http://127.0.0.1:5002/alerts');
+        const data = await response.json();
+
+        container.innerHTML = '';
+
+        if(data.length === 0){
+          container.innerHTML = '<p>No alerts found</p>';
+          return;
+        }
+
+        data.reverse().forEach(alert => {
+          const div = document.createElement('div');
+          div.className = 'alert-card';
+          div.innerHTML = `<strong>${alert.alert}</strong><div class="timestamp">${alert.time}</div>`;
+          container.appendChild(div);
+        });
+-->
+      async function fetchAlerts() {
+    const response = await fetch('http://127.0.0.1:5002/alerts?ts=' + new Date().getTime());
+    const data = await response.json();
+
+    container.innerHTML = '';
+    if(data.length === 0){
+        container.innerHTML = '<p>No alerts found</p>';
+        return;
+    }
+
+    data.reverse().forEach(alert => {
+        const div = document.createElement('div');
+        div.className = 'alert-card';
+        div.innerHTML = `<strong>${alert.alert}</strong><div class="timestamp">${alert.time}</div>`;
+        container.appendChild(div);
+    });
+}
+
+      } catch (err) {
+        containe
